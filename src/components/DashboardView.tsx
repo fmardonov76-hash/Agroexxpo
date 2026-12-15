@@ -37,7 +37,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ products, lang, on
             </div>
           </div>
           <div className="relative h-48 overflow-hidden rounded-2xl border border-emerald-600/20 shadow-md lg:col-span-5 lg:h-64">
-            <img src={IMAGES.registan} alt="O‘zbekiston dalalari va Registon" className="h-full w-full object-cover"/>
+            <img src={IMAGES.registan} alt="Samarqand Registon maydoni" title="Photo: Stomac / Wikimedia Commons (CC BY-SA 2.0 FR)" className="h-full w-full object-cover"/>
             <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#083324]/80 to-transparent p-4 text-white">
               <div><span className="rounded-md bg-emerald-600 px-2 py-1 text-xs font-bold">Eksport koridori</span><p className="mt-2 text-xs text-emerald-100">Samarqand → BAA, Yevropa, Turkiya va Xitoy</p></div>
             </div>
