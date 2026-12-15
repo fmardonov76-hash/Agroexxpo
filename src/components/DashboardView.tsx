@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, BarChart3, Leaf, ClipboardList, TrendingUp, DollarSign, ArrowRight, Truck, FileCheck2, Wallet, ChevronRight } from 'lucide-react';
+import { Plus, BarChart3, Leaf, ClipboardList, TrendingUp, DollarSign, ArrowRight, Truck, Check, FileCheck2, Wallet, ChevronRight } from 'lucide-react';
 import { Product, Language } from '../types';
 import { translations } from '../i18n/translations';
 import { WORLD_BENCHMARKS } from '../data/mockData';
