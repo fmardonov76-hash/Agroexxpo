@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
+import { LoginPage } from './components/LoginPage';
 import { DashboardView } from './components/DashboardView';
 import { ProductsView } from './components/ProductsView';
 import { OrdersView } from './components/OrdersView';
@@ -31,7 +32,8 @@ import {
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [lang, setLang] = useState<Language>('uz');
-  const [role] = useState<UserRole>('exporter');
+  const [role, setRole] = useState<UserRole>('exporter');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
@@ -61,6 +63,10 @@ export default function App() {
   const handleInitiateExport = (product: string, country: string) => {
     setActiveTab('export');
   };
+
+  if (!isAuthenticated) {
+    return <LoginPage onLogin={(selectedRole) => { setRole(selectedRole); setIsAuthenticated(true); }} />;
+  }
 
   return (
     <div className="min-h-screen bg-[#f5f7f5] text-slate-800 flex flex-col md:flex-row antialiased selection:bg-emerald-800 selection:text-white">
