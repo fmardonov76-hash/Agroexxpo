@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f6f8f6;
+  color: #1e293b;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Traditional Uzbek Ikat / Girih subtle geometric SVG pattern */
+.uzbek-ornament-bg {
+  background-color: #0b3d2e;
+  background-image: radial-gradient(#155d47 1.5px, transparent 1.5px), radial-gradient(#155d47 1.5px, #0b3d2e 1.5px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}

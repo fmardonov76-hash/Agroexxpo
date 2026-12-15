@@ -1,0 +1,266 @@
+import { Product, Order, MarketDestination, RouteOption } from '../types';
+import { IMAGES } from '../assets/images';
+
+export const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: 'prod-1',
+    name: 'Uzum',
+    variety: 'Kora Kishmish va Husayni',
+    category: 'fruits',
+    quantityKg: 10000,
+    availableKg: 5000,
+    pricePerKgUsd: 1.20,
+    marketPriceUsd: 1.10,
+    harvestDate: '2026-09-15',
+    region: 'Samarqand viloyati, Ishtixon',
+    status: 'Faol',
+    imageUrl: IMAGES.grapes,
+    certificates: ['GlobalG.A.P', 'Fitometrologik sertifikat', 'Halol'],
+    description: 'Samarqandning tog‘ etaklarida yetishtirilgan quyosh nuri bilan to‘yingan, tabiiy shirin qora kishmish va husayni uzumlari. Shakar miqdori: 22-24 Brix.',
+    minOrderKg: 1000,
+    packaging: '5 kg ventilyatsiyali gofro-karton quti',
+    storageTemp: '+1°C ... +3°C'
+  },
+  {
+    id: 'prod-2',
+    name: 'Pomidor',
+    variety: 'Pushti (Pink Paradise) Issiqxona',
+    category: 'vegetables',
+    quantityKg: 5000,
+    availableKg: 5000,
+    pricePerKgUsd: 0.90,
+    marketPriceUsd: 0.92,
+    harvestDate: '2026-10-20',
+    region: 'Sirdaryo viloyati, Boyovut',
+    status: 'Faol',
+    imageUrl: IMAGES.tomatoes,
+    certificates: ['Fitometrologik sertifikat', 'ST-1', 'ISO 22000'],
+    description: 'Gollandiya gidroponika texnologiyasi asosida yetishtirilgan zich etli, xushbo‘y pushti pomidorlar. Kalibr: 65-75mm.',
+    minOrderKg: 1500,
+    packaging: '6 kg yog‘och yashik va himoya qatlami',
+    storageTemp: '+10°C ... +12°C'
+  },
+  {
+    id: 'prod-3',
+    name: 'Paxta',
+    variety: '1-nav O‘rta tolali (Buxoro-6)',
+    category: 'cotton',
+    quantityKg: 20000,
+    availableKg: 20000,
+    pricePerKgUsd: 1.50,
+    marketPriceUsd: 1.48,
+    harvestDate: '2026-10-05',
+    region: 'Buxoro viloyati, Vobkent',
+    status: 'Faol',
+    imageUrl: IMAGES.cotton,
+    certificates: ['HVI Test xulosasi', 'O‘zstandart', 'Kelib chiqish sertifikati'],
+    description: 'Qo‘lda terilgan, toza va yuqori mustahkamlikka ega bo‘lgan tabiiy paxta tolasi. Tolaning uzunligi: 32-33 mm.',
+    minOrderKg: 5000,
+    packaging: '200 kg presslangan toylar',
+    storageTemp: 'Quruq yopiq ombor'
+  },
+  {
+    id: 'prod-4',
+    name: 'Quritilgan o‘rik (Kuraga)',
+    variety: 'Samarqand Subhoni va Bodom',
+    category: 'dried_fruits',
+    quantityKg: 3500,
+    availableKg: 1500,
+    pricePerKgUsd: 3.80,
+    marketPriceUsd: 4.10,
+    harvestDate: '2026-08-10',
+    region: 'Farg‘ona vodiysi, Qo‘qon',
+    status: 'Faol',
+    imageUrl: IMAGES.apricots,
+    certificates: ['Organic Certificate', 'GlobalG.A.P', 'Halol'],
+    description: 'Quyoshda tabiiy usulda quritilgan oltinrang kuraga, oltinguginsiz, tabiiy vitaminlarga boy export navi.',
+    minOrderKg: 500,
+    packaging: '10 kg vakuumli karton qutilar',
+    storageTemp: '+5°C ... +15°C'
+  }
+];
+
+export const INITIAL_ORDERS: Order[] = [
+  {
+    id: 'ord-101',
+    orderNumber: 'AGX-2026-089',
+    buyerName: 'Tariq Al-Mansoor',
+    buyerCompany: 'Gulf Fresh Fruits LLC',
+    buyerCountry: 'Birlashgan Arab Amirliklari',
+    buyerFlag: '🇦🇪',
+    productName: 'Uzum (Qora Kishmish)',
+    quantityKg: 5000,
+    unitPriceUsd: 1.20,
+    totalAmountUsd: 6000,
+    status: 'logistika',
+    statusLabelUz: 'Logistika bosqichida',
+    createdAt: '2026-10-28',
+    destinationPort: 'Dubay Jebel Ali / DXB Airport',
+    incoterms: 'CIP',
+    paymentMethod: '30% Avans + 70% BL'
+  },
+  {
+    id: 'ord-102',
+    orderNumber: 'AGX-2026-092',
+    buyerName: 'Aleksey Smirnov',
+    buyerCompany: 'OOO "Agro-Treyd Moskva"',
+    buyerCountry: 'Rossiya Federatsiyasi',
+    buyerFlag: '🇷🇺',
+    productName: 'Issiqxona Pomidori',
+    quantityKg: 10000,
+    unitPriceUsd: 0.90,
+    totalAmountUsd: 9000,
+    status: 'shartnoma',
+    statusLabelUz: 'Shartnoma tasdiqlanmoqda',
+    createdAt: '2026-10-30',
+    destinationPort: 'Moskva, "Food City" ulgurji markazi',
+    incoterms: 'DAP',
+    paymentMethod: 'Akkreditiv (L/C)'
+  },
+  {
+    id: 'ord-103',
+    orderNumber: 'AGX-2026-095',
+    buyerName: 'Hans Weber',
+    buyerCompany: 'BioFruit Deutschland GmbH',
+    buyerCountry: 'Germaniya',
+    buyerFlag: '🇩🇪',
+    productName: 'Quritilgan o‘rik (Kuraga)',
+    quantityKg: 2000,
+    unitPriceUsd: 3.80,
+    totalAmountUsd: 7600,
+    status: 'yangi',
+    statusLabelUz: 'Yangi buyurtma (Tekshiruvda)',
+    createdAt: '2026-10-31',
+    destinationPort: 'Frankfurt / Gamburg porti',
+    incoterms: 'FOB',
+    paymentMethod: 'Akkreditiv (L/C)'
+  }
+];
+
+export const MARKET_DESTINATIONS: MarketDestination[] = [
+  {
+    country: 'Birlashgan Arab Amirliklari',
+    countryCode: 'AE',
+    flag: '🇦🇪',
+    demandTrend: 'Yuqori talab',
+    pricePremium: '+18% narx',
+    avgPriceUsd: '$1.45 - $1.85 / kg',
+    localPriceUsd: '$0.85 - $1.00 / kg',
+    tariffRate: '5% (Bojxona preferensiyasi mavjud)',
+    transitTime: '4 soat (Avia) / 8 kun (Multimodal)',
+    topBuyerCompanies: ['Lulu Hypermarket', 'Carrefour ME', 'Fresh Fruits Co Dubai'],
+    requiredCertificates: ['GlobalG.A.P', 'Fitometrologik sertifikat', 'Halol'],
+    source: 'ITC Trade Map 2024 / Dubai Chamber',
+    confidence: '96%'
+  },
+  {
+    country: 'Turkiya',
+    countryCode: 'TR',
+    flag: '🇹🇷',
+    demandTrend: 'Barqaror talab',
+    pricePremium: '+12% narx',
+    avgPriceUsd: '$1.25 - $1.40 / kg',
+    localPriceUsd: '$0.85 - $0.95 / kg',
+    tariffRate: 'Preferensial 0% (Savdo bitimi doirasida)',
+    transitTime: '5-7 kun (TIR Reefer)',
+    topBuyerCompanies: ['Migros Ticaret', 'BIM Birlesik', 'Istanbul Wholesale Market'],
+    requiredCertificates: ['Fitometrologik sertifikat', 'EUR.1 / ST-1', 'ISO 22000'],
+    source: 'TurkStat & O‘zbekiston Bojxona Qo‘mitasi',
+    confidence: '94%'
+  },
+  {
+    country: 'Rossiya',
+    countryCode: 'RU',
+    flag: '🇷🇺',
+    demandTrend: 'Doimiy talab',
+    pricePremium: '+9% narx',
+    avgPriceUsd: '$1.15 - $1.30 / kg',
+    localPriceUsd: '$0.80 - $0.90 / kg',
+    tariffRate: '0% (MDH erkin savdo hududi ST-1)',
+    transitTime: '3-5 kun (Avto/Temir yo‘l)',
+    topBuyerCompanies: ['X5 Group (Perekrestok, Pyaterochka)', 'Magnit', 'Food City Moskva'],
+    requiredCertificates: ['ST-1 Sertifikati', 'Rosselxoznadzor ruxsati', 'Karantin xulosasi'],
+    source: 'FTS Rossiya & EastFruit',
+    confidence: '98%'
+  },
+  {
+    country: 'Germaniya va Yevropa Ittifoqi',
+    countryCode: 'DE',
+    flag: '🇩🇪',
+    demandTrend: 'Premium organik talab',
+    pricePremium: '+22% narx',
+    avgPriceUsd: '$2.10 - $2.60 / kg',
+    localPriceUsd: '$0.85 - $1.00 / kg',
+    tariffRate: '0% (GSP+ preferensiyalar tizimi)',
+    transitTime: '6-9 kun (Reefer TIR / Avia)',
+    topBuyerCompanies: ['Edeka Zentrale', 'Rewe Group', 'Bio Company Berlin'],
+    requiredCertificates: ['GlobalG.A.P', 'EU Organic', 'MRL Pestitsid tahlili'],
+    source: 'Eurostat & Freshfel Europe 2024',
+    confidence: '92%'
+  },
+  {
+    country: 'Saudiya Arabistoni',
+    countryCode: 'SA',
+    flag: '🇸🇦',
+    demandTrend: 'Yuqori o‘sish',
+    pricePremium: '+20% narx',
+    avgPriceUsd: '$1.80 - $2.30 / kg',
+    localPriceUsd: '$0.80 - $0.95 / kg',
+    tariffRate: '5% (GCC tarif tizimi)',
+    transitTime: '5 soat (Avia Kargo)',
+    topBuyerCompanies: ['Panda Retail', 'Tamimi Markets', 'Danube Co.'],
+    requiredCertificates: ['SFDA Ro‘yxati', 'Halol sertifikati', 'Fitometrologik akt'],
+    source: 'Saudi Food & Drug Authority & GASTAT',
+    confidence: '91%'
+  }
+];
+
+export const WORLD_BENCHMARKS = [
+  { name: 'Uzum', price: '$1.10', change: '+8%', trend: 'up' },
+  { name: 'Pomidor', price: '$0.92', change: '+5%', trend: 'up' },
+  { name: 'Paxta', price: '$1.48', change: '+3%', trend: 'up' },
+  { name: 'Gilos', price: '$3.40', change: '+12%', trend: 'up' },
+  { name: 'Quritilgan mevalar', price: '$4.15', change: '+7%', trend: 'up' }
+];
+
+export const SAMPLE_ROUTES: RouteOption[] = [
+  {
+    id: 'route-dubai-air',
+    name: 'Toshkent (TAS) ➔ Dubay (DXB) — Tezkor Avia Kargo',
+    origin: 'Toshkent Xalqaro Aeroporti',
+    destination: 'Dubay Xalqaro Aeroporti (DXB)',
+    transportType: 'air',
+    transitDays: '1 kun (4 soat parvoz)',
+    costPerKgUsd: 1.35,
+    totalCostUsd: 6750,
+    carbonScore: 'Yuqori',
+    reliability: '99%',
+    keyTransitHubs: ['Toshkent Kargo Terminali', 'O‘zbekiston Havo Yo‘llari Kargo', 'Dubay Dnata']
+  },
+  {
+    id: 'route-moscow-tir',
+    name: 'Toshkent ➔ Moskva (Food City) — Sovitgichli AvtoTIR',
+    origin: 'Toshkent / Samarqand logistika markazi',
+    destination: 'Moskva, "Food City" ulgurji agromarkazi',
+    transportType: 'reefer_tir',
+    transitDays: '4-5 kun',
+    costPerKgUsd: 0.28,
+    totalCostUsd: 2800,
+    carbonScore: 'O‘rtacha',
+    reliability: '95%',
+    keyTransitHubs: ['Toshkent Bojxona', 'Qozog‘iston (Jibek Joli)', 'Rossiya (Maslyaxovo)', 'Moskva halqa yo‘li']
+  },
+  {
+    id: 'route-turkey-multimodal',
+    name: 'Samarqand ➔ Istanbul — Trans-Kaspiy Multimodal yo‘lak',
+    origin: 'Samarqand AgroLogistika Xabi',
+    destination: 'Istanbul Bayrampasha ulgurji bozori',
+    transportType: 'multimodal',
+    transitDays: '6-8 kun',
+    costPerKgUsd: 0.35,
+    totalCostUsd: 3500,
+    carbonScore: 'Past / Eko',
+    reliability: '92%',
+    keyTransitHubs: ['Turkmanboshi porti', 'Boku (Alyat porti)', 'Tbilisi', 'Kars', 'Istanbul']
+  }
+];
